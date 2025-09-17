@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dreamrewar - Premium Vinegar Cuisine</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <!-- Dreamweaver Logo -->
+                <div class="logo-icon">
+                    <div class="moon"></div>
+                    <div class="star star1"></div>
+                    <div class="star star2"></div>
+                    <div class="star star3"></div>
+                    <div class="wave"></div>
+                </div>
+                <div class="logo-text">Vinegar_Foods</div>
+            </a>
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#" class="active">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="#specials">Specials</a></li>
+                    <li class="dropdown">
+                        <a href="vinegar.html">Vinegars <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="vinegar.html">Aged Balsamic</a>
+                            <a href="vinegar.html">Apple Cider</a>
+                            <a href="vinegar.html">Red Wine Vinegar</a>
+                            <a href="vinegar.html">Citrus Infused</a>
+                        </div>
+                    </li>
+                    <li><a href="#chefs">Chefs</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li class="dropdown">
+                        <a href="#" id="userBtn"><i class="fas fa-user"></i> <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="#" id="loginBtn">Login</a>
+                            <a href="#" id="registerBtn">Register</a>
+                            <a href="#" id="logoutBtn" style="display: none;">Logout</a>
+                        </div>
+                    </li>
+                    <li>
+                        <a href="#" class="cart-icon" id="cartBtn">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                    </li>
+                    <li><a href="#" class="btn" id="reservationBtn">Reservations</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h2>Login to Your Account</h2>
+            <form class="modal-form" id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" class="btn">Login</button>
+                <div class="form-footer">
+                    <p>Don't have an account? <a href="#" id="showRegister">Register</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeRegisterModal">&times;</span>
+            <h2>Create an Account</h2>
+            <form class="modal-form" id="registerForm">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email Address</label>
+                    <input type="email" id="register-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirm-password">Confirm Password</label>
+                    <input type="password" id="confirm-password" required>
+                </div>
+                <button type="submit" class="btn">Register</button>
+                <div class="form-footer">
+                    <p>Already have an account? <a href="#" id="showLogin">Login</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Reservation Modal -->
+    <div class="reservation-modal" id="reservationModal">
+        <div class="reservation-content">
+            <span class="close-reservation" id="closeReservation">&times;</span>
+            <h2>Make a Reservation</h2>
+            <form class="reservation-form" id="reservationForm">
+                <div class="form-group">
+                    <label for="reservation-name">Full Name</label>
+                    <input type="text" id="reservation-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="reservation-email">Email Address</label>
+                    <input type="email" id="reservation-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="reservation-phone">Phone Number</label>
+                    <input type="tel" id="reservation-phone">
+                </div>
+                <div class="form-group">
+                    <label for="reservation-date">Date</label>
+                    <input type="date" id="reservation-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="reservation-time">Time</label>
+                    <input type="time" id="reservation-time" required>
+                </div>
+                <div class="form-group">
+                    <label for="reservation-guests">Number of Guests</label>
+                    <select id="reservation-guests" required>
+                        <option value="1">1 Person</option>
+                        <option value="2">2 People</option>
+                        <option value="3">3 People</option>
+                        <option value="4">4 People</option>
+                        <option value="5">5 People</option>
+                        <option value="6">6 People</option>
+                        <option value="7">7+ People</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="reservation-message">Special Requests</label>
+                    <textarea id="reservation-message"></textarea>
+                </div>
+                <button type="submit" class="btn">Book Now</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <span class="close-cart" id="closeCart">&times;</span>
+        </div>
+        <div class="cart-items">
+            <div class="empty-cart">
+                <i class="fas fa-shopping-cart" style="font-size: 3rem; margin-bottom: 15px; opacity: 0.3;"></i>
+                <p>Your cart is empty</p>
+            </div>
+            <!-- Cart items will be added here dynamically -->
+        </div>
+        <div class="cart-total">
+            Total: $<span id="cartTotal">0.00</span>
+        </div>
+        <button class="btn checkout-btn" id="checkoutBtn">Proceed to Checkout</button>
+    </div>
+
+    <!-- Login Required Message -->
+    <div class="login-required" id="loginRequired">
+        <h3>Login Required</h3>
+        <p>Please login to add items to your cart.</p>
+        <div class="login-required-buttons">
+            <button class="btn" id="goToLogin">Login</button>
+            <button class="btn btn-secondary" id="closeLoginRequired">Continue Browsing</button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Experience the Art of Vinegar Cuisine</h1>
+            <p>Discover unique flavors crafted with our signature vinegars, made using traditional methods and the finest ingredients.</p>
+            <div class="hero-buttons">
+                <a href="#specials" class="btn">View Our Menu</a>
+                <a href="#" class="btn btn-secondary" id="heroReservationBtn">Book a Table</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specialties Section -->
+    <section class="specialties" id="specials">
+        <div class="container">
+            <h2 class="section-title">Signature Dishes</h2>
+            <div class="specials-grid">
+                <div class="special-item">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fHZpbmVnYXIlMjBkaXNofGVufDB8fDB8fHww&auto=format&fit=crop&w=500&q=60" alt="Vinegar Glazed Salmon">
+                    <button class="add-to-cart" data-id="1" data-name="Vinegar Glazed Salmon" data-price="24.99" data-image="https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fHZpbmVnYXIlMjBkaXNofGVufDB8fDB8fHww&auto=format&fit=crop&w=500&q=60">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <div class="special-item-content">
+                        <h3>Vinegar Glazed Salmon</h3>
+                        <p>Atlantic salmon with our signature balsamic reduction, served with seasonal vegetables and herb-infused rice.</p>
+                        <span class="price">$24.99</span>
+                    </div>
+                </div>
+                <div class="special-item">
+                    <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fGZhbmN5JTIwZm9vZHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60" alt="Apple Cider Vinegar Pork">
+                    <button class="add-to-cart" data-id="2" data-name="Apple Cider Vinegar Pork" data-price="22.99" data-image="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fGZhbmN5JTIwZm9vZHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <div class="special-item-content">
+                        <h3>Apple Cider Vinegar Pork</h3>
+                        <p>Slow-roasted pork belly marinated in our apple cider vinegar blend, served with roasted potatoes and apple compote.</p>
+                        <span class="price">$22.99</span>
+                    </div>
+                </div>
+                <div class="special-item">
+                    <img src="image3.jpg.jpg" alt="Vinegar Marinated Vegetables">
+                    <button class="add-to-cart" data-id="3" data-name="Vinegar Marinated Vegetables" data-price="18.99" data-image="https://images.unsplash.com/photo-1605522867157-380f6e1eeda8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjB8fHZpbmVnYXIlMjBkaXNofGVufDB8fDB8fHww&auto=format&fit=crop&w=500&q=60">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <div class="special-item-content">
+                        <h3>Vinegar Marinated Vegetables</h3>
+                        <p>Seasonal vegetables marinated in our herb-infused vinegar blend, served with quinoa and tahini sauce.</p>
+                        <span class="price">$18.99</span>
+                    </div>
+                </div>
+                <div class="special-item">
+                    <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8dmluZWdhciUyMGRpc2h8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=500&q=60" alt="Balsamic Chicken">
+                    <button class="add-to-cart" data-id="4" data-name="Balsamic Chicken" data-price="21.99" data-image="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8dmluZWdhciUyMGRpc2h8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=500&q=60">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <div class="special-item-content">
+                        <h3>Balsamic Chicken</h3>
+                        <p>Grilled chicken breast glazed with aged balsamic vinegar, served with roasted vegetables and mashed potatoes.</p>
+                        <span class="price">$21.99</span>
+                    </div>
+                </div>
+                <div class="special-item">
+                    <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8dmluZWdhciUyMGRpc2h8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=500&q=60" alt="Vinegar Braised Short Ribs">
+                    <button class="add-to-cart" data-id="5" data-name="Vinegar Braised Short Ribs" data-price="26.99" data-image="https://images.unsplash.com/photo-1546833999-b9f581a1996d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8dmluZWdhciUyMGRpc2h8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=500&q=60">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <div class="special-item-content">
+                        <h3>Vinegar Braised Short Ribs</h3>
+                        <p>Slow-cooked beef short ribs in a red wine vinegar sauce, served with creamy polenta and seasonal vegetables.</p>
+                        <span class="price">$26.99</span>
+                    </div>
+                </div>
+                <div class="special-item">
+                    <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8dmluZWdhciUyMGRpc2h8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=500&q=60" alt="Vinegar Coleslaw">
+                    <button class="add-to-cart" data-id="6" data-name="Vinegar Coleslaw" data-price="8.99" data-image="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8dmluZWdhciUyMGRpc2h8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=500&q=60">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <div class="special-item-content">
+                        <h3>Vinegar Coleslaw</h3>
+                        <p>Fresh cabbage and carrots tossed in our tangy apple cider vinegar dressing, a perfect side to any meal.</p>
+                        <span class="price">$8.99</span>
+                    </div>
+                </div>
+                <div class="special-item">
+                    <img src="image3.jpg.jpg" alt="Vinegar Marinated Vegetables">
+                    <button class="add-to-cart" data-id="7" data-name="Vinegar Marinated Vegetables" data-price="18.99" data-image="https://images.unsplash.com/photo-1605522867157-380f6e1eeda8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjB8fHZpbmVnYXIlMjBkaXNofGVufDB8fDB8fHww&auto=format&fit=crop&w=500&q=60">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <div class="special-item-content">
+                        <h3>Vinegar Marinated Vegetables</h3>
+                        <p>Seasonal vegetables marinated in our herb-infused vinegar blend, served with quinoa and tahini sauce.</p>
+                        <span class="price">$18.99</span>
+                    </div>
+                </div>
+                <div class="special-item">
+                    <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8dmluZWdhciUyMGRpc2h8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=500&q=60" alt="Balsamic Chicken">
+                    <button class="add-to-cart" data-id="8" data-name="Balsamic Chicken" data-price="21.99" data-image="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8dmluZWdhciUyMGRpc2h8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=500&q=60">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <div class="special-item-content">
+                        <h3>Balsamic Chicken</h3>
+                        <p>Grilled chicken breast glazed with aged balsamic vinegar, served with roasted vegetables and mashed potatoes.</p>
+                        <span class="price">$21.99</span>
+                    </div>
+                </div>
+                <div class="special-item">
+                    <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8dmluZWdhciUyMGRpc2h8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=500&q=60" alt="Vinegar Braised Short Ribs">
+                    <button class="add-to-cart" data-id="9" data-name="Vinegar Braised Short Ribs" data-price="26.99" data-image="https://images.unsplash.com/photo-1546833999-b9f581a1996d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8dmluZWdhciUyMGRpc2h8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=500&q=60">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <div class="special-item-content">
+                        <h3>Vinegar Braised Short Ribs</h3>
+                        <p>Slow-cooked beef short ribs in a red wine vinegar sauce, served with creamy polenta and seasonal vegetables.</p>
+                        <span class="price">$26.99</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Our Guests Say</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial">
+                    <p class="testimonial-text">"The vinegar-glazed salmon was absolutely incredible. The balance of flavors was perfection. I've never tasted anything like it!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8d29tYW4lMjBwb3J0cmFpdHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60" alt="Emily Johnson">
+                        </div>
+                        <div class="author-info">
+                            <h4>Emily Johnson</h4>
+                            <p>Food Critic</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">"The knowledge of the staff about the different vinegars and how they complement each dish really enhanced our dining experience."</p>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bWVuJTIwcG9ydHJhaXR8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=500&q=60" alt="Michael Thompson">
+                        </div>
+                        <div class="author-info">
+                            <h4>Michael Thompson</h4>
+                            <p>Regular Guest</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">"I'm not usually a vinegar fan, but Dreamrewar completely changed my perspective. The subtle flavors elevated each dish beautifully."</p>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8d29tYW4lMjBwb3J0cmFpdHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60" alt="Sarah Williams">
+                        </div>
+                        <div class="author-info">
+                            <h4>Sarah Williams</h4>
+                            <p>First-time Visitor</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chef Section -->
+    <section class="chefs" id="chefs">
+        <div class="container">
+            <h2 class="section-title">Our Master Chefs</h2>
+            <div class="chef-grid">
+                <div class="chef-card">
+                    <div class="chef-img">
+                        <img src="https://images.unsplash.com/photo-1583394293214-28ded15ee548?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGNoZWZ8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=500&q=60" alt="Chef Marco">
+                    </div>
+                    <h3>Marco Bellini</h3>
+                    <p>Executive Chef</p>
+                </div>
+                <div class="chef-card">
+                    <div class="chef-img">
+                        <img src="https://images.unsplash.com/photo-1595273670150-bd0c3c392e46?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fGNoZWZ8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=500&q=60" alt="Chef Elena">
+                    </div>
+                    <h3>Elena Rossi</h3>
+                    <p>Vinegar Sommelier</p>
+                </div>
+                <div class="chef-card">
+                    <div class="chef-img">
+                        <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8Y2hlZnxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60" alt="Chef James">
+                    </div>
+                    <h3>James Wilson</h3>
+                    <p>Pastry Chef</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    
+    <!-- Map Section -->
+<section class="map-section">
+    <div class="container">
+        <h2 class="section-title">Find Us</h2>
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3621.186999833751!2d67.0282461759969!3d24.81783154698825!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33dde10c9940d%3A0x92e7c7e5c5b6e7a1!2sKarachi%2C%20Pakistan!5e0!3m2!1sen!2s!4v1691591234567!5m2!1sen!2s" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </div>
+</section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-section">
+                    <h3>Dreamrewar</h3>
+                    <p>Experience the art of vinegar cuisine at our award-winning restaurant where tradition meets innovation.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                       
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#specials">Menu</a></li>
+                        <li><a href="#vinegar">Vinegar Collection</a></li>
+                        <li><a href="#chefs">Our Chefs</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Opening Hours</h3>
+                    <ul>
+                        <li>Tuesday: 5pm - 10pm</li>
+                        <li>Wednesday: 5pm - 10pm</li>
+                        <li>Thursday: 5pm - 10pm</li>
+                        <li>Friday: 5pm - 11pm</li>
+                        <li>Saturday: 5pm - 11pm</li>
+                        <li>Sunday: 5pm - 9pm</li>
+                        <li>Monday: Closed</li>
+                    </ul>
+                </div>
+                <div class="footer-section newsletter">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter for updates and special offers.</p>
+                    <form>
+                        <input type="email" placeholder="Your Email Address" required>
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Dreamrewar Vinegar Restaurant. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js">
+        
+    </script>
+</body>
+</html>

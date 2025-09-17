@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+       <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <!-- Dreamweaver Logo -->
+                <div class="logo-icon">
+                    <div class="moon"></div>
+                    <div class="star star1"></div>
+                    <div class="star star2"></div>
+                    <div class="star star3"></div>
+                    <div class="wave"></div>
+                </div>
+                <div class="logo-text">Vinegar_Foods</div>
+            </a>
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="home.html" class="">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="#specials">Specials</a></li>
+                    <li class="dropdown">
+                        <a href="vinegar.html">Vinegars <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="vinegar.html">Aged Balsamic</a>
+                            <a href="vinegar.html">Apple Cider</a>
+                            <a href="vinegar.html">Red Wine Vinegar</a>
+                            <a href="vinegar.html">Citrus Infused</a>
+                        </div>
+                    </li>
+                    <li><a href="#chefs">Chefs</a></li>
+                    <li><a href="#contact" class="active">Contact</a></li>
+                    <li class="dropdown">
+                        <a href="#" id="userBtn"><i class="fas fa-user"></i> <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="#" id="loginBtn">Login</a>
+                            <a href="#" id="registerBtn">Register</a>
+                            <a href="#" id="logoutBtn" style="display: none;">Logout</a>
+                        </div>
+                    </li>
+                    <li>
+                        <a href="#" class="cart-icon" id="cartBtn">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                    </li>
+                    <li><a href="#" class="btn" id="reservationBtn">Reservations</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h2>Login to Your Account</h2>
+            <form class="modal-form" id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" class="btn">Login</button>
+                <div class="form-footer">
+                    <p>Don't have an account? <a href="#" id="showRegister">Register</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeRegisterModal">&times;</span>
+            <h2>Create an Account</h2>
+            <form class="modal-form" id="registerForm">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email Address</label>
+                    <input type="email" id="register-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirm-password">Confirm Password</label>
+                    <input type="password" id="confirm-password" required>
+                </div>
+                <button type="submit" class="btn">Register</button>
+                <div class="form-footer">
+                    <p>Already have an account? <a href="#" id="showLogin">Login</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Reservation Modal -->
+    <div class="reservation-modal" id="reservationModal">
+        <div class="reservation-content">
+            <span class="close-reservation" id="closeReservation">&times;</span>
+            <h2>Make a Reservation</h2>
+            <form class="reservation-form" id="reservationForm">
+                <div class="form-group">
+                    <label for="reservation-name">Full Name</label>
+                    <input type="text" id="reservation-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="reservation-email">Email Address</label>
+                    <input type="email" id="reservation-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="reservation-phone">Phone Number</label>
+                    <input type="tel" id="reservation-phone">
+                </div>
+                <div class="form-group">
+                    <label for="reservation-date">Date</label>
+                    <input type="date" id="reservation-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="reservation-time">Time</label>
+                    <input type="time" id="reservation-time" required>
+                </div>
+                <div class="form-group">
+                    <label for="reservation-guests">Number of Guests</label>
+                    <select id="reservation-guests" required>
+                        <option value="1">1 Person</option>
+                        <option value="2">2 People</option>
+                        <option value="3">3 People</option>
+                        <option value="4">4 People</option>
+                        <option value="5">5 People</option>
+                        <option value="6">6 People</option>
+                        <option value="7">7+ People</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="reservation-message">Special Requests</label>
+                    <textarea id="reservation-message"></textarea>
+                </div>
+                <button type="submit" class="btn">Book Now</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <span class="close-cart" id="closeCart">&times;</span>
+        </div>
+        <div class="cart-items">
+            <div class="empty-cart">
+                <i class="fas fa-shopping-cart" style="font-size: 3rem; margin-bottom: 15px; opacity: 0.3;"></i>
+                <p>Your cart is empty</p>
+            </div>
+            <!-- Cart items will be added here dynamically -->
+        </div>
+        <div class="cart-total">
+            Total: $<span id="cartTotal">0.00</span>
+        </div>
+        <button class="btn checkout-btn" id="checkoutBtn">Proceed to Checkout</button>
+    </div>
+
+    <!-- Login Required Message -->
+    <div class="login-required" id="loginRequired">
+        <h3>Login Required</h3>
+        <p>Please login to add items to your cart.</p>
+        <div class="login-required-buttons">
+            <button class="btn" id="goToLogin">Login</button>
+            <button class="btn btn-secondary" id="closeLoginRequired">Continue Browsing</button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Experience the Art of Vinegar Cuisine</h1>
+            <p>Discover unique flavors crafted with our signature vinegars, made using traditional methods and the finest ingredients.</p>
+            <div class="hero-buttons">
+                <a href="#specials" class="btn">View Our Menu</a>
+                <a href="#" class="btn btn-secondary" id="heroReservationBtn">Book a Table</a>
+            </div>
+        </div>
+    </section>
+     <!-- Contact Section -->
+<section class="contact" id="contact">
+    <div class="container">
+        <h2 class="section-title">Visit Us</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Contact Information</h3>
+                <div class="contact-detail">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <p>123 Sea View Road, Block 4, Clifton, Karachi, Pakistan</p>
+                </div>
+                
+                    <div class="contact-detail">
+                        <i class="fas fa-phone"></i>
+                        <p>(555) 123-4567</p>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fas fa-envelope"></i>
+                        <p>info@dreamrewar.com</p>
+                    </div>
+                    <div class="hours">
+                        <h4>Opening Hours</h4>
+                        <div class="contact-detail">
+                            <i class="fas fa-clock"></i>
+                            <p>Tuesday - Sunday: 5pm - 10pm</p>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-times-circle"></i>
+                            <p>Closed on Mondays</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Send Us a Message</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="contact-name">Full Name</label>
+                            <input type="text" id="contact-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-email">Email Address</label>
+                            <input type="email" id="contact-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-subject">Subject</label>
+                            <input type="text" id="contact-subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-message">Message</label>
+                            <textarea id="contact-message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+<!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-section">
+                    <h3>Dreamrewar</h3>
+                    <p>Experience the art of vinegar cuisine at our award-winning restaurant where tradition meets innovation.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                       
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#specials">Menu</a></li>
+                        <li><a href="#vinegar">Vinegar Collection</a></li>
+                        <li><a href="#chefs">Our Chefs</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Opening Hours</h3>
+                    <ul>
+                        <li>Tuesday: 5pm - 10pm</li>
+                        <li>Wednesday: 5pm - 10pm</li>
+                        <li>Thursday: 5pm - 10pm</li>
+                        <li>Friday: 5pm - 11pm</li>
+                        <li>Saturday: 5pm - 11pm</li>
+                        <li>Sunday: 5pm - 9pm</li>
+                        <li>Monday: Closed</li>
+                    </ul>
+                </div>
+                <div class="footer-section newsletter">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter for updates and special offers.</p>
+                    <form>
+                        <input type="email" placeholder="Your Email Address" required>
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Dreamrewar Vinegar Restaurant. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    
+</body>
+</html>
